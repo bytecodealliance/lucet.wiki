@@ -39,6 +39,8 @@ as the (external) `wabt` crate, to run the official WebAssembly spec test suite.
 primitives. 
 * [[Tests and benchmarks]]: Most of the code in this repository have unit and integration tests, as well as benchmarking tools.
 
+Follow the link below in order to setup the toolchain and learn how to compile and run your first WebAssembly application using Lucet:
+
 # [[Getting started]]
 
 ## Development Environment
