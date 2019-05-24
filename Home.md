@@ -47,7 +47,7 @@ as the (external) `wabt` crate, to run the official WebAssembly spec test suite.
 * [[lucet-builtins]]: a C library that provides optimized native versions of libc
 primitives. 
 
-### Vendor libraries
+## Vendor libraries
 
 Lucet is tightly coupled to several upstream dependencies, and Lucet
 development often requires making changes to these dependencies which are
@@ -55,34 +55,22 @@ submitted upstream once fully baked. To reduce friction in this development
 cycle, we use git submodules to vendor these modules into the Lucet source
 tree.
 
-#### Cranelift
-
-We keep the primary Cranelift project repository as a submodule at
-`/cranelift`.
-
-Cranelift provides the native code generator used by `lucetc`, and a ton of
+* Cranelift: we keep the primary Cranelift project repository as a submodule at
+`/cranelift`. Cranelift provides the native code generator used by `lucetc`, and a ton of
 supporting infrastructure.
-
-Cranelift was previously known as Cretonne.  Project developers hang out in the
-`#cranelift` channel on [`irc.mozilla.org:6697`](https://wiki.mozilla.org/IRC).
-
-#### Faerie
-
-`faerie` is a Rust crate for producing ELF files.  Faerie is used by Cranelift
+* `faerie` is a Rust crate for producing ELF files. Faerie is used by Cranelift
 (through the module system's `cranelift-faerie` backend) and also directly by
 `lucetc`, for places where the `cranelift-module` API can't do everything we
 need.
 
-### Tests
+## Tests and benchmarks
 
 Most of the crates in this repository have some form of unit tests. In addition,
 `lucet-runtime/lucet-runtime-tests` defines a number of integration tests for
 the runtime, and `lucet-wasi` has a number of integration tests using WASI C
 programs.
 
-### Benchmarks
-
-We created the `sightglass` benchmarking tool to measure the runtime of C code
+We also created the `sightglass` benchmarking tool to measure the runtime of C code
 compiled through a standard native toolchain against the Lucet toolchain. It
 is provided as a submodule at `/sightglass`.
 
