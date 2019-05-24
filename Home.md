@@ -49,7 +49,7 @@ compiling and running WebAssembly code with Lucet, but you shouldn't have to use
 Docker commands directly. A set of shell scripts with the `devenv_` prefix are
 used to manage the container.
 
-#### Setting up the environment
+### Setting up the environment
 
 1) The Lucet repository uses git submodules. Make sure they are checked out
    by running `git submodule init && git submodule update`.
@@ -71,61 +71,9 @@ lucetc --help
 
 You're now all set!
 
-#### Your first Lucet application
+### [[Your first application]]
 
-The `devenv_setenv.sh` shell script ensures the Lucet executables are available
-in your shell. Under the hood, these commands are executed in the Docker
-container.  The container has limited visibility into the host's filesystem - it
-can only see files under the `lucet` repository.
-
-Create a new work directory in the `lucet` directory:
-
-```sh
-mkdir -p src/hello
-
-cd src/hello
-```
-
-Save the following C source code as `hello.c`:
-
-```c
-#include <stdio.h>
-
-int main(void)
-{
-    puts("Hello world");
-    return 0;
-}
-```
-
-Time to compile to WebAssembly! The development environment includes a version
-of the Clang toolchain that is built to generate WebAssembly by default. The
-related commands are accessible from your current shell, and are prefixed by
-`wasm32-unknown-wasi-`.
-
-For example, to create a WebAssembly module `hello.wasm` from `hello.c`:
-
-```sh
-wasm32-unknown-wasi-clang -Ofast -o hello.wasm hello.c
-```
-
-The next step is to use Lucet to build native `x86_64` code from that
-WebAssembly file:
-
-```sh
-lucetc-wasi -o hello.so hello.wasm
-```
-
-`lucetc` is the WebAssembly to native code compiler. The `lucetc-wasi` command
-runs the same compiler, but automatically configures it to target WASI.
-
-`hello.so` is created and ready to be run:
-
-```sh
-lucet-wasi hello.so
-```
-
-#### Additional shell commands
+### Available shell commands
 
 * `./devenv_build_container.sh` rebuilds the container image. This is never
   required unless you edit the `Dockerfile`.
@@ -135,128 +83,6 @@ lucet-wasi hello.so
   `source /opt/lucet/bin/devenv_setenv.sh` can be used to initialize the
   environment.
 * `./devenv_start.sh` and `./devenv_stop.sh` start and stop the container.
-
-### Compiling the toolchain without Docker
-
-Support for WebAssembly was introduced in LLVM 8, released in March 2019.
-
-As a result, Lucet can be compiled with an existing LLVM installation, provided
-that it is up to date.
-
-We successfully compiled it on macOS, Arch Linux and Ubuntu 19.04 using standard
-system packages.
-
-#### Compilation on Ubuntu 19.04
-
-On recent Ubuntu versions, the `cmake`, `clang` and `lld` packages must be
-installed:
-
-```sh
-apt install curl ca-certificates clang lld
-
-update-alternatives --install /usr/bin/wasm-ld wasm-ld /usr/bin/wasm-ld-8 100
-```
-
-In order to compile applications to WebAssembly, builtins need to be installed
-as well:
-
-```sh
-curl -sL https://github.com/CraneStation/wasi-sdk/releases/download/wasi-sdk-5/libclang_rt.builtins-wasm32-wasi-5.0.tar.gz | \
-sudo tar x -zf - -C /usr/lib/llvm-8/lib/clang/8.0.0
-```
-
-Install the latest stable version of the Rust compiler:
-
-```sh
-curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
-source $HOME/.cargo/env
-```
-
-Fetch, compile and install the WASI sysroot:
-
-```sh
-git clone --recursive https://github.com/CraneStation/wasi-sysroot
-
-cd wasi-sysroot
-
-sudo make WASM_CC=clang-8 WASM_NM=llvm-nm-8 WASM_AR=llvm-ar-8 \
-  INSTALL_DIR=/opt/wasi-sysroot install
-
-cd - && sudo rm -fr wasi-sysroot
-```
-
-Enter the Lucet git repository clone, and fetch/update the submodules:
-
-```sh
-cd lucet
-
-git submodule update --init
-```
-
-Set relevant environment variables:
-
-```sh
-export WASI_SYSROOT=/opt/wasi-sysroot
-export CLANG_ROOT=/usr/lib/llvm-8/lib/clang/8.0.0
-export CLANG=clang-8
-```
-
-Finally, compile the toolchain:
-
-```sh
-cargo build --release
-```
-
-### Compilation on macOS
-
-Install `llvm`, `rust` and `cmake` using [Homebrew](https://brew.sh):
-
-```sh
-brew install llvm rust cmake
-```
-
-In order to compile applications to WebAssembly, builtins need to be installed
-as well:
-
-```sh
-curl -sL https://github.com/CraneStation/wasi-sdk/releases/download/wasi-sdk-5/libclang_rt.builtins-wasm32-wasi-5.0.tar.gz | \
-sudo tar x -zf - -C /usr/local/opt/llvm/lib/clang/8*
-```
-
-Fetch, compile and install the WASI sysroot:
-
-```sh
-git clone --recursive https://github.com/CraneStation/wasi-sysroot
-
-cd wasi-sysroot
-
-sudo env PATH=/usr/local/opt/llvm/bin:$PATH \
-  make INSTALL_DIR=/opt/wasi-sysroot install
-
-cd - && sudo rm -fr wasi-sysroot
-```
-
-Enter the Lucet git repository clone, and fetch/update the submodules:
-
-```sh
-cd lucet
-
-git submodule update --init
-```
-
-Set relevant environment variables:
-
-```sh
-export WASI_SYSROOT=/opt/wasi-sysroot
-export CLANG_ROOT="$(echo /usr/local/opt/llvm/lib/clang/8*)"
-export CLANG=/usr/local/opt/llvm/bin/clang
-```
-
-Finally, compile the toolchain:
-
-```sh
-cargo build --release
-```
 
 ## Development Environment
 
