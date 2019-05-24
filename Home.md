@@ -39,26 +39,6 @@ as the (external) `wabt` crate, to run the official WebAssembly spec test suite.
 primitives. 
 * [[Tests and benchmarks]]: Most of the code in this repository have unit and integration tests, as well as benchmarking tools.
 
-## Development Environment
-
-### Operating System
-
-Lucet is developed and tested on Linux and macOS.
-
-We expect it to work on any POSIX system which supports shared libraries.
-
-### Vendor libraries
-
-Lucet is tightly coupled to several upstream dependencies, and Lucet
-development often requires making changes to these dependencies which are
-submitted upstream once fully baked. To reduce friction in this development
-cycle, we use git submodules to vendor these modules into the Lucet source
-tree:
-
-* `cranelift`: the native code generator used by `lucetc`, and a ton of
-supporting infrastructure.
-* `faerie`: a Rust crate for producing ELF files.
-
 ## Getting started
 
 The easiest way to get started with the Lucet toolchain is by using the provided
@@ -277,6 +257,26 @@ Finally, compile the toolchain:
 ```sh
 cargo build --release
 ```
+
+## Development Environment
+
+### Operating System
+
+Lucet is developed and tested on Linux and macOS.
+
+We expect it to work on any POSIX system which supports shared libraries.
+
+### Vendor libraries
+
+Lucet is tightly coupled to several upstream dependencies, and Lucet
+development often requires making changes to these dependencies which are
+submitted upstream once fully baked. To reduce friction in this development
+cycle, we use git submodules to vendor these modules into the Lucet source
+tree:
+
+* `cranelift`: the native code generator used by `lucetc`, and a ton of
+supporting infrastructure.
+* `faerie`: a Rust crate for producing ELF files.
 
 ## Status
 
