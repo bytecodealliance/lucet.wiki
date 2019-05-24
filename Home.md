@@ -10,9 +10,7 @@ Check out our [announcement post on the Fastly
 blog](https://www.fastly.com/blog/announcing-lucet-fastly-native-webassembly-compiler-runtime).
 
 Lucet uses, and is developed in collaboration with, Mozilla's
-[Cranelift](http://github.com/cranestation/cranelift) code generator.
-
-Lucet powers Fastly's [Terrarium](https://wasm.fastlylabs.com) platform.
+[Cranelift](http://github.com/cranestation/cranelift) code generator. It powers Fastly's [Terrarium](https://wasm.fastlylabs.com) platform.
 
 ---
 
