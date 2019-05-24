@@ -1,6 +1,9 @@
 - [[Home]]
 - [[Getting started]]
   - [[Your first Lucet application]]
+- [[Compiling Lucet from scratch]]
+  - [[Compiling on Linux]]
+  - [[Compiling on macOS]]
 - Lucet components:
   - [[lucetc]]
   - [[lucet-runtime]]
