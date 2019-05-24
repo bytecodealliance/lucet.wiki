@@ -48,7 +48,15 @@ as the (external) `wabt` crate, to run the official WebAssembly spec test suite.
 primitives. 
 * [[Tests and benchmarks]]: Most of the code in this repository have unit and integration tests, as well as benchmarking tools.
 
-## Vendor libraries
+## Development Environment
+
+### Operating System
+
+Lucet is developed and tested on Linux and macOS.
+
+We expect it to work on any POSIX system which supports shared libraries.
+
+### Vendor libraries
 
 Lucet is tightly coupled to several upstream dependencies, and Lucet
 development often requires making changes to these dependencies which are
@@ -64,24 +72,7 @@ supporting infrastructure.
 `lucetc`, for places where the `cranelift-module` API can't do everything we
 need.
 
-## Development Environment
-
-### Operating System
-
-Lucet is developed and tested on Linux and macOS. We expect it to work on any
-POSIX system which supports shared libraries.
-
-### Dependencies
-
-Lucet requires:
-
-* Stable Rust, and `rustfmt`. We typically track the latest stable release.
-* [`wasi-sdk`](https://github.com/CraneStation/wasi-sdk), providing a Clang
-  toolchain with wasm-ld, the WASI reference sysroot, and a libc based on WASI
-  syscalls.
-* GNU Make, CMake, & various standard Unix utilities for the build system.
-
-### Getting started
+## Getting started
 
 The easiest way to get started with the Lucet toolchain is by using the provided
 Docker-based development environment.
