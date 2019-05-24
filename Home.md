@@ -62,15 +62,11 @@ Lucet is tightly coupled to several upstream dependencies, and Lucet
 development often requires making changes to these dependencies which are
 submitted upstream once fully baked. To reduce friction in this development
 cycle, we use git submodules to vendor these modules into the Lucet source
-tree.
+tree:
 
-* Cranelift: we keep the primary Cranelift project repository as a submodule at
-`/cranelift`. Cranelift provides the native code generator used by `lucetc`, and a ton of
+* `cranelift`: the native code generator used by `lucetc`, and a ton of
 supporting infrastructure.
-* `faerie` is a Rust crate for producing ELF files. Faerie is used by Cranelift
-(through the module system's `cranelift-faerie` backend) and also directly by
-`lucetc`, for places where the `cranelift-module` API can't do everything we
-need.
+* `faerie`: a Rust crate for producing ELF files.
 
 ## Getting started
 
