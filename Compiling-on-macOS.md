@@ -1,1 +1,48 @@
-.
+Install `llvm`, `rust` and `cmake` using [Homebrew](https://brew.sh):
+
+```sh
+brew install llvm rust cmake
+```
+
+In order to compile applications to WebAssembly, builtins need to be installed
+as well:
+
+```sh
+curl -sL https://github.com/CraneStation/wasi-sdk/releases/download/wasi-sdk-5/libclang_rt.builtins-wasm32-wasi-5.0.tar.gz | \
+sudo tar x -zf - -C /usr/local/opt/llvm/lib/clang/8*
+```
+
+Fetch, compile and install the WASI sysroot:
+
+```sh
+git clone --recursive https://github.com/CraneStation/wasi-sysroot
+
+cd wasi-sysroot
+
+sudo env PATH=/usr/local/opt/llvm/bin:$PATH \
+  make INSTALL_DIR=/opt/wasi-sysroot install
+
+cd - && sudo rm -fr wasi-sysroot
+```
+
+Enter the Lucet git repository clone, and fetch/update the submodules:
+
+```sh
+cd lucet
+
+git submodule update --init
+```
+
+Set relevant environment variables:
+
+```sh
+export WASI_SYSROOT=/opt/wasi-sysroot
+export CLANG_ROOT="$(echo /usr/local/opt/llvm/lib/clang/8*)"
+export CLANG=/usr/local/opt/llvm/bin/clang
+```
+
+Finally, compile the toolchain:
+
+```sh
+cargo build --release
+```
