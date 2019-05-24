@@ -73,7 +73,7 @@ You're now all set! Follow the link below in order to write your first applicati
 
 # [[Your first Lucet application]]
 
-## Other scripts for the Docker environment
+## Top-level scripts for the Docker environment
 
 * `./devenv_build_container.sh` rebuilds the container image. This is never
   required unless you edit the `Dockerfile`.
