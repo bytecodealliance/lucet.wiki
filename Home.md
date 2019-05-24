@@ -69,11 +69,11 @@ used to manage the container.
 lucetc --help
 ```
 
-You're now all set! Follow the link below in order to write your first Lucet application:
+You're now all set! Follow the link below in order to write your first application:
 
-### [[Your first application]]
+### [[Your first Lucet application]]
 
-## Lucet shell commands
+## Docker-related scripts
 
 * `./devenv_build_container.sh` rebuilds the container image. This is never
   required unless you edit the `Dockerfile`.
