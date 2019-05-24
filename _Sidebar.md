@@ -15,3 +15,4 @@
   - [[lucet-spectest]]
   - [[lucet-builtins]]
   - [[Tests and benchmarks]]
+- [[License]]
