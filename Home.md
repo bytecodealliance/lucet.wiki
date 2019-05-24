@@ -1,4 +1,5 @@
-# Lucet, a native WebAssembly compiler and runtime &emsp; [![Build Status]][travis]
+[![Build Status]][travis]
+# Lucet, a native WebAssembly compiler and runtime
 
 [Build Status]: https://travis-ci.org/fastly/lucet.svg?branch=master
 [travis]: https://travis-ci.org/fastly/lucet
