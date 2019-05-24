@@ -69,7 +69,7 @@ experimental support for macOS.
 
 ## Security
 
-The lucet project aims to provide support for secure execution of untrusted code. Security is achieved through a combination of lucet-supplied security controls and user-supplied security controls. See [SECURITY.md](SECURITY.md) for more information on the lucet security model.
+The lucet project aims to provide support for secure execution of untrusted code. Security is achieved through a combination of lucet-supplied security controls and user-supplied security controls. See our [security document](https://github.com/fastly/lucet/security/policy) for more information on the Lucet security model.
 
 ### Reporting Security Issues
 
