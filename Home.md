@@ -30,7 +30,6 @@ experimental support for macOS.
 * [[lucetc]]: the Lucet Compiler.
 * [[lucet-runtime]]: the runtime for WebAssembly modules compiled through
 `lucetc`.
-* [[lucet-runtime-internals]]: the public API is exposed in `lucet-runtime`. 
 * [[lucet-wasi]]: a crate providing runtime support for the [WebAssembly System
 Interface (WASI)](https://wasi.dev).
 * [[lucet-wasi-sdk]]: a Cranelift project
