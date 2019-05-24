@@ -1,7 +1,7 @@
-- [Home](Home)
-- [Getting started](Getting started)
-  - [Your first Lucet application](Your first Lucet application)
-- [Components](Components)
+- [[Home]]
+- [[Getting started]]
+  - [[Your first Lucet application]]
+- Lucet components:
   - [[lucetc]]
   - [[lucet-runtime]]
   - [[lucet-wasi]]
