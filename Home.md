@@ -71,9 +71,9 @@ lucetc --help
 
 You're now all set! Follow the link below in order to write your first application:
 
-### [[Your first Lucet application]]
+# [[Your first Lucet application]]
 
-## Docker-related scripts
+## Other scripts for the Docker environment
 
 * `./devenv_build_container.sh` rebuilds the container image. This is never
   required unless you edit the `Dockerfile`.
