@@ -88,3 +88,9 @@ When using WASI, the `bindings.json` file shipped with `lucet-wasi` can be used 
 * `--opt-level best` generates the best code, but is compilation is about twice as slow as `fastest`.
 
 * `--opt-level default` is currently an alias for `--opt-level fastest`.
+
+## Builtins
+
+Lucetc can replace internal functions with calls to external, optimized implementations.
+
+The [[lucet-builtins]] section explains how to use this feature.
