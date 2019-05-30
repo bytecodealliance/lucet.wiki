@@ -9,7 +9,7 @@ Lucet is designed to safely execute untrusted WebAssembly programs inside your a
 Lucet uses, and is developed in collaboration with, Mozilla's
 [Cranelift](http://github.com/cranestation/cranelift) code generator. It powers Fastly's [Terrarium](https://wasm.fastlylabs.com) platform.
 
----
+[![asciicast](https://asciinema.org/a/249302.svg)](https://asciinema.org/a/249302)
 
 ## Contents
 
