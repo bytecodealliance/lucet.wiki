@@ -1,3 +1,5 @@
+# lucet-idl
+
 `lucet-idl` is a Rust executable that implements code generation via an
 Interface Description Language (IDL).  The generated code provides zero-copy
 accessor and constructor functions for datatypes that have the same

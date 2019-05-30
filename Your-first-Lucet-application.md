@@ -1,3 +1,5 @@
+# Your first Lucet application
+
 The `devenv_setenv.sh` shell script ensures the Lucet executables are available
 in your shell. Under the hood, these commands are executed in the Docker
 container.  The container has limited visibility into the host's filesystem - it

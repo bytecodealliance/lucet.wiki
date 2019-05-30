@@ -1,3 +1,5 @@
+# Getting started
+
 The easiest way to get started with the Lucet toolchain is by using the provided
 Docker-based development environment.
 

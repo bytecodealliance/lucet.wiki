@@ -1,3 +1,5 @@
+# Compiling on macOS
+
 Install `llvm`, `rust` and `cmake` using [Homebrew](https://brew.sh):
 
 ```sh

@@ -1,3 +1,5 @@
+# lucet-wasi
+
 `lucet-wasi` is a crate providing runtime support for the [WebAssembly System
 Interface (WASI)](https://wasi.dev).  It can be used as a library to support
 WASI in another application, or as an executable, `lucet-wasi`, to execute WASI

@@ -1,3 +1,5 @@
+# lucet-runtime
+
 `lucet-runtime` is the runtime for WebAssembly modules compiled through
 `lucetc`.
 

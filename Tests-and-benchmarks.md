@@ -1,3 +1,5 @@
+# Tests and benchmarks
+
 Most of the crates in this repository have some form of unit tests. In addition,
 `lucet-runtime/lucet-runtime-tests` defines a number of integration tests for
 the runtime, and `lucet-wasi` has a number of integration tests using WASI C

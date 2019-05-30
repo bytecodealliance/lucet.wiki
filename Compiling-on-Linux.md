@@ -1,3 +1,5 @@
+# Compiling on Linux
+
 Support for WebAssembly was introduced in LLVM 8, released in March 2019.
 
 As a result, Lucet can be compiled with an existing LLVM installation, provided
