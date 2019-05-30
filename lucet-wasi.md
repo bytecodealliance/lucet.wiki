@@ -10,7 +10,7 @@ Example WASI programs are in the [`examples`](examples) directory.
 ## Example
 
 ```sh
-lucet-wasi example.so --dir .:. -- example_arg
+lucet-wasi example.so --dir .:. --max-heap-size 2GiB -- example_arg
 ```
 
 ## Usage
@@ -58,6 +58,12 @@ Multiple `--dir <wasm path>:<host path>` arguments can be used in order to allow
 
 Along with a preopened file/directory, WASI stores a set of capabilities. Lucet currently sets all the capabilities.
 In particular, once a directory has been preopened, its content as well as files from any of its subdirectories can be accessed as well.
+
+## Maximum heap size
+
+`--heap-address-space` controls the maximum allowed heap size.
+
+Usually, this should match the `--reserved-size` value given to `lucetc`.
 
 ## Supported syscalls
 
