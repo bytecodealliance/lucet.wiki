@@ -8,7 +8,7 @@ that it is up to date.
 We successfully compiled it on macOS, Arch Linux and Ubuntu 19.04 using standard
 system packages.
 
-#### Compilation on Ubuntu 19.04
+## Compilation on Ubuntu 19.04
 
 On recent Ubuntu versions, the `cmake`, `clang` and `lld` packages must be
 installed:
