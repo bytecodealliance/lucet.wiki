@@ -20,7 +20,7 @@ Lucet uses, and is developed in collaboration with, Mozilla's
 Interface (WASI)](https://wasi.dev).
 * [[lucet-wasi-sdk]]: a Cranelift project
 that packages a build of the Clang toolchain, the WASI reference sysroot, and a
-libc based on WASI syscalls.
+C library based on WASI syscalls.
 * [[lucet-module-data]]: a crate with data structure definitions and serialization
 functions that we emit into shared objects with `lucetc`, and read with
 `lucet-runtime`.
@@ -31,8 +31,8 @@ Interface Description Language (IDL).
 * [[lucet-spectest]]: a Rust crate that uses `lucetc` and `lucet-runtime`, as well
 as the (external) `wabt` crate, to run the official WebAssembly spec test suite.
 * [[lucet-builtins]]: a C library that provides optimized native versions of libc
-primitives. 
-* [[Tests and benchmarks]]: Most of the code in this repository have unit and integration tests, as well as benchmarking tools.
+primitives.
+Most of the code in this repository have unit and integration tests, as well as benchmarking tools.
 
 Follow the link below in order to setup the toolchain and learn how to compile and run your first WebAssembly application using Lucet:
 
