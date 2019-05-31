@@ -15,5 +15,5 @@
   - [[lucet-spectest]]
   - [[lucet-builtins]]
   - [[Tests and benchmarks]]
-    - [[Sightglass]]
+    - [[sightglass]]
 - [[License]]
