@@ -22,4 +22,4 @@ lucet-analyze <lucetc-compiled-shared-object>
 
 This can be useful for debugging purposes.
 
-![lucet-analyze](https://user-images.githubusercontent.com/49215183)/58720565-5ae08d00-8387-11e9-8b38-49dcb12e20d2.png)
+![lucet-analyze](https://user-images.githubusercontent.com/49215183/58720565-5ae08d00-8387-11e9-8b38-49dcb12e20d2.png)
