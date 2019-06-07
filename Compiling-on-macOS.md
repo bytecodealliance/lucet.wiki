@@ -46,5 +46,7 @@ export CLANG=/usr/local/opt/llvm/bin/clang
 Finally, compile the toolchain:
 
 ```sh
-cargo build --release
+make build
 ```
+
+The Lucet executable files can be found in the `target/release/` directory.
