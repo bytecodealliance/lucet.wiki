@@ -14,17 +14,17 @@ curl -sL https://github.com/CraneStation/wasi-sdk/releases/download/wasi-sdk-5/l
 sudo tar x -zf - -C /usr/local/opt/llvm/lib/clang/8*
 ```
 
-Fetch, compile and install the WASI sysroot:
+Fetch, compile and install the WASI libc:
 
 ```sh
-git clone --recursive https://github.com/CraneStation/wasi-sysroot
+git clone --recursive https://github.com/CraneStation/wasi-libc
 
-cd wasi-sysroot
+cd wasi-libc
 
 sudo env PATH=/usr/local/opt/llvm/bin:$PATH \
   make INSTALL_DIR=/opt/wasi-sysroot install
 
-cd - && sudo rm -fr wasi-sysroot
+cd - && sudo rm -fr wasi-libc
 ```
 
 Enter the Lucet git repository clone, and fetch/update the submodules:
