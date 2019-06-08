@@ -37,14 +37,14 @@ source $HOME/.cargo/env
 Fetch, compile and install the WASI sysroot:
 
 ```sh
-git clone --recursive https://github.com/CraneStation/wasi-sysroot
+git clone --recursive https://github.com/CraneStation/wasi-libc
 
-cd wasi-sysroot
+cd wasi-libc
 
 sudo make WASM_CC=clang-8 WASM_NM=llvm-nm-8 WASM_AR=llvm-ar-8 \
   INSTALL_DIR=/opt/wasi-sysroot install
 
-cd - && sudo rm -fr wasi-sysroot
+cd - && sudo rm -fr wasi-libc
 ```
 
 Enter the Lucet git repository clone, and fetch/update the submodules:
