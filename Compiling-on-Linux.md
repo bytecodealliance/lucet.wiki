@@ -34,7 +34,7 @@ curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
 source $HOME/.cargo/env
 ```
 
-Fetch, compile and install the WASI sysroot:
+Fetch, compile and install the WASI libc:
 
 ```sh
 git clone --recursive https://github.com/CraneStation/wasi-libc
