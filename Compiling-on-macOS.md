@@ -46,7 +46,6 @@ export CLANG=/usr/local/opt/llvm/bin/clang
 Finally, compile and install toolchain:
 
 ```sh
-make build
 env LUCET_PREFIX=/opt/lucet make install
 ```
 
