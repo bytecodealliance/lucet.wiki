@@ -43,10 +43,12 @@ export CLANG_ROOT="$(echo /usr/local/opt/llvm/lib/clang/8*)"
 export CLANG=/usr/local/opt/llvm/bin/clang
 ```
 
-Finally, compile the toolchain:
+Finally, compile and install toolchain:
 
 ```sh
 make build
+env LUCET_PREFIX=/opt/lucet make install
 ```
 
+Change `LUCET_PREFIX` to the directory you would like to install Lucet into. `/opt/lucet` is the default directory.
 The Lucet executable files can be found in the `target/release/` directory.
