@@ -4,7 +4,7 @@ Lucet tools have the ability to verify digital signatures of their input, and pr
 
 * `lucetc` can be configured to only compile source code (`.wasm`, `.wat` files) if a signature is present, and can be verified using a pre-configured public key.
 * Shared libraries produced by the `lucetc` compiler can themselves embed a signature, computed using the same secret key as the source code, or a different key.
-* The `lucet-wasi` runtime can accept to run native code only if it embeds a valid signature for a pre-configured public key.
+* The `lucet-wasi` runtime can accept to run native code from `lucetc` only if it embeds a valid signature for a pre-configured public key.
 
 Secret keys can be protected by a password for interactive use, or be password-less for automation.
 
