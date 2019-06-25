@@ -12,7 +12,8 @@ Secret keys can be protected by a password for interactive use, or be password-l
 
 ## Lucetc signature verification
 
-Source files (`.wasm`, `.wat`) can be signed with `minisign`, `rsign2`, or another Minisign implementation.
+Source files (`.wasm`, `.wat`) can be signed with [`minisign`](https://jedisct1.github.io/minisign/), [`rsign2`](https://github.com/jedisct1/rsign2), or another Minisign implementation.
+
 The Lucet container ships with `rsign2` preinstalled.
 
 ### Creating a new key pair
