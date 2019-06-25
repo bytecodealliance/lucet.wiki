@@ -8,7 +8,7 @@ Lucet tools have the ability to verify digital signatures of their input, and pr
 
 Secret keys can be protected by a password for interactive use, or be password-less for automation.
 
-[Minisign](https://jedisct1.github.io/minisign/) is the signature system used in Lucet through the [minisign crate](https://crates.io/crates/minisign); key pairs and signatures are fully compatible with other implementations.
+[Minisign](https://jedisct1.github.io/minisign/) is a highly secure signature system used in Lucet via the [minisign crate](https://crates.io/crates/minisign); key pairs and signatures are fully compatible with other implementations.
 
 ## Lucetc signature verification
 
@@ -63,7 +63,11 @@ Compilation will only start if the signature is valid for the given public key.
 
 ## Producing signed shared objects
 
-Shared libraries produced by the `lucetc` compiler can embed a signature. This requires a secret key, that can be either created using a 3rd party minisign implementation, or by `lucetc` itself:
+Shared libraries produced by the `lucetc` compiler can embed a signature.
+
+### Creating a key pair
+
+This requires a secret key, that can be either created using a 3rd party minisign implementation, or by `lucetc` itself:
 
 ```sh
 lucetc --signature-keygen \
@@ -74,5 +78,29 @@ lucetc --signature-keygen \
 By default, secret keys are protected by a password. If this is inconvenient, `lucetc` also supports `raw`, unencrypted secret keys.
 In order to use raw keys, add a `raw:` prefix before the file name (ex: `--signature-sk=raw:/opt/etc/lucet.key`).
 
+### Signing shared objects produced by lucetc
+
+In order to embed a signature in a shared object produced by `lucetc`, the following command-line switches should be present:
+
+```text
+--signature-create
+--signature-sk <path to the secret key file>
+```
+
+If the secret key was encrypted with a password, the password will be asked interactively.
+
 Signatures are directly stored in the `.so` or `.dylib` files.
+
+Key pairs used for source verification and for signing compiled objects can be different, and both operations are optional.
+
+## lucet-wasi signature verification
+
+`lucet-wasi` can be configured to run only trusted native code, that includes a valid signature for a pre-configured key. In order to do so, the following command-line switches have to be present:
+
+```text
+--signature-verify
+--signature-pk <path to the public key file>
+```
+
+ 
 
