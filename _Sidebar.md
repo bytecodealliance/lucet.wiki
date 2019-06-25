@@ -16,4 +16,5 @@
   - [[lucet-builtins]]
   - [[Tests and benchmarks]]
     - [[sightglass]]
+- [[Integrity and authentication]]
 - [[License]]
