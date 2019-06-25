@@ -15,7 +15,7 @@ Secret keys can be protected by a password for interactive use, or be password-l
 Source files (`.wasm`, `.wat`) can be signed with `minisign`, `rsign2`, or another Minisign implementation.
 The Lucet container ships with `rsign2` preinstalled.
 
-### Key pair creation
+### Creating a new key pair
 
 ```sh
 rsign generate
@@ -35,7 +35,7 @@ Files signed using this key pair can be verified with the following command:
 rsign verify <file> -P RWRJwC2NawX3xnBK6mvAAehmFWQ6Z1PLXoyIz78LYkLsklDdaeHEcAU5
 ```
 
-### Source file signature
+### Signing a WebAssembly input file
 
 ```sh
 rsign sign example.wasm
@@ -48,7 +48,7 @@ Deriving a key from the password and decrypting the secret key... done
 
 The resulting signature is stored into a file with the same name as the file having been signed, with a `.minisig` suffix (here: `example.wasm.minisig`).
 
-### Signature verification
+### Configuring lucetc to verify signatures
 
 Source files can be verified by adding the following command-line switches to `lucetc`.
 
@@ -60,3 +60,19 @@ Source files can be verified by adding the following command-line switches to `l
 `lucetc` assumes that a source file and its signature are in the same directory.
 
 Compilation will only start if the signature is valid for the given public key.
+
+## Producing signed shared objects
+
+Shared libraries produced by the `lucetc` compiler can embed a signature. This requires a secret key, that can be either created using a 3rd party minisign implementation, or by `lucetc` itself:
+
+```sh
+lucetc --signature-keygen \
+  --signature-sk <file to store the secret key into> \
+  --signature-pk <file to store the public key into>
+```
+
+By default, secret keys are protected by a password. If this is inconvenient, `lucetc` also supports `raw`, unencrypted secret keys.
+In order to use raw keys, add a `raw:` prefix before the file name (ex: `--signature-sk=raw:/opt/etc/lucet.key`).
+
+Signatures are directly stored in the `.so` or `.dylib` files.
+
