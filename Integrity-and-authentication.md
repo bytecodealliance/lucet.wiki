@@ -10,3 +10,53 @@ Secret keys can be protected by a password for interactive use, or be password-l
 
 [Minisign](https://jedisct1.github.io/minisign/) is the signature system used in Lucet through the [minisign crate](https://crates.io/crates/minisign); key pairs and signatures are fully compatible with other implementations.
 
+## Lucetc signature verification
+
+Source files (`.wasm`, `.wat`) can be signed with `minisign`, `rsign2`, or another Minisign implementation.
+The Lucet container ships with `rsign2` preinstalled.
+
+### Key pair creation:
+
+```sh
+rsign generate
+```
+
+```text
+Please enter a password to protect the secret key.
+Password:
+Password (one more time):
+Deriving a key from the password in order to encrypt the secret key... done
+
+The secret key was saved as /Users/j/.rsign/rsign.key - Keep it secret!
+The public key was saved as rsign.pub - That one can be public.
+
+Files signed using this key pair can be verified with the following command:
+
+rsign verify <file> -P RWRJwC2NawX3xnBK6mvAAehmFWQ6Z1PLXoyIz78LYkLsklDdaeHEcAU5
+```
+
+### Source file signature
+
+```sh
+rsign sign example.wasm
+```
+
+```text
+Password:
+Deriving a key from the password and decrypting the secret key... done
+```
+
+The resulting signature is stored into a file with the same name as the file having been signed, with a `.minisig` suffix (here: `example.wasm.minisig`).
+
+### Signature verification
+
+Source files can be verified by adding the following command-line switches to `lucetc`.
+
+```text
+--signature-verify
+--signature-pk=<path to the public key file>
+```
+
+`lucetc` assumes that a source file and its signature are in the same directory.
+
+Compilation will only start if the signature is valid for the given public key.
