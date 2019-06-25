@@ -47,7 +47,7 @@ Password:
 Deriving a key from the password and decrypting the secret key... done
 ```
 
-The resulting signature is stored into a file with the same name as the file having been signed, with a `.minisig` suffix (here: `example.wasm.minisig`).
+The resulting signature is stored into a file with the same name as the file having been signed, with a `.minisig` suffix (in the example above: `example.wasm.minisig`).
 
 ### Configuring lucetc to verify signatures
 
