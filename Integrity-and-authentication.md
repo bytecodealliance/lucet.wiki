@@ -93,7 +93,7 @@ Signatures are directly stored in the `.so` or `.dylib` files.
 
 Key pairs used for source verification and for signing compiled objects can be different, and both operations are optional.
 
-## lucet-wasi signature verification
+## Signature verification in the Lucet runtime
 
 `lucet-wasi` can be configured to run only trusted native code, that includes a valid signature for a pre-configured key. In order to do so, the following command-line switches have to be present:
 
