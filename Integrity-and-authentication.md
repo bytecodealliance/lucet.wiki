@@ -15,7 +15,7 @@ Secret keys can be protected by a password for interactive use, or be password-l
 Source files (`.wasm`, `.wat`) can be signed with `minisign`, `rsign2`, or another Minisign implementation.
 The Lucet container ships with `rsign2` preinstalled.
 
-### Key pair creation:
+### Key pair creation
 
 ```sh
 rsign generate
