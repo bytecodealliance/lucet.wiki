@@ -80,7 +80,7 @@ In order to use raw keys, add a `raw:` prefix before the file name (ex: `--signa
 
 ### Signing shared objects produced by lucetc
 
-In order to embed a signature in a shared object produced by `lucetc`, the following command-line switches should be present:
+In order to embed a signature in a shared object produced by `lucetc` or `lucetc-wasi`, the following command-line switches should be present:
 
 ```text
 --signature-create
