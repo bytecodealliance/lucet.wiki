@@ -8,7 +8,7 @@ Lucet tools have the ability to verify digital signatures of their input, and pr
 
 Secret keys can be protected by a password for interactive use, or be password-less for automation.
 
-[Minisign](https://jedisct1.github.io/minisign/) is a highly secure signature system used in Lucet via the [minisign crate](https://crates.io/crates/minisign); key pairs and signatures are fully compatible with other implementations.
+[Minisign](https://jedisct1.github.io/minisign/) is the highly secure signature system used in Lucet via the [minisign crate](https://crates.io/crates/minisign). Key pairs and signatures are fully compatible with other implementations.
 
 ## Lucetc signature verification
 
