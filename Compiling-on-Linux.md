@@ -42,7 +42,7 @@ git clone --recursive https://github.com/CraneStation/wasi-libc
 cd wasi-libc
 
 sudo make WASM_CC=clang-8 WASM_NM=llvm-nm-8 WASM_AR=llvm-ar-8 \
-  INSTALL_DIR=/opt/wasi-sysroot install
+  INSTALL_DIR=/opt/wasi-libc install
 
 cd - && sudo rm -fr wasi-libc
 ```
@@ -58,9 +58,9 @@ git submodule update --init
 Set relevant environment variables:
 
 ```sh
-export WASI_SYSROOT=/opt/wasi-sysroot
+export WASI_SYSROOT=/opt/wasi-libc
 export CLANG_ROOT=/usr/lib/llvm-8/lib/clang/8.0.0
-export CLANG=clang-8
+export CLANG=/usr/bin/clang-8
 ```
 
 Finally, compile the toolchain:
