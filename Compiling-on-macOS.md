@@ -10,7 +10,7 @@ In order to compile applications to WebAssembly, builtins need to be installed
 as well:
 
 ```sh
-curl -sL https://github.com/CraneStation/wasi-sdk/releases/download/wasi-sdk-5/libclang_rt.builtins-wasm32-wasi-5.0.tar.gz | \
+curl -sL https://github.com/CraneStation/wasi-sdk/releases/download/wasi-sdk-6/libclang_rt.builtins-wasm32-wasi-6.0.tar.gz | \
 sudo tar x -zf - -C /usr/local/opt/llvm/lib/clang/8*
 ```
 
