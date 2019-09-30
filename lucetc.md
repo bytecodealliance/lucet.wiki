@@ -83,11 +83,11 @@ When using WASI, the `bindings.json` file shipped with `lucet-wasi` can be used 
 
 ## Optimization levels
 
-* `--opt-level fastest` makes the compilation as fast as possible, but the resulting code itself may not be optimal.
+* `--opt-level 0` makes the compilation as fast as possible, but the resulting code itself may not be optimal.
 
-* `--opt-level best` generates the best code, but is compilation is about twice as slow as `fastest`.
+* `--opt-level 1` generates fast code, but does not run passes intended to reduce code size.
 
-* `--opt-level default` is currently an alias for `--opt-level fastest`.
+* `--opt-level 2` generates the fastest and smallest, but is compilation is about twice as slow as `0`.
 
 ## Builtins
 
