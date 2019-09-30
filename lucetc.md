@@ -20,11 +20,16 @@ Lucetc can produce ELF (on Linux) and Mach-O (on macOS) objects and libraries. F
 ## Usage
 
 ```text
-    lucetc [OPTIONS] <input>
+    lucetc [FLAGS] [OPTIONS] [--] [input]
 
 FLAGS:
-    -h, --help       Prints help information
-    -V, --version    Prints version information
+        --count-instructions    Instrument the produced binary to count the number of wasm operations the translated
+                                program executes
+    -h, --help                  Prints help information
+        --signature-keygen      Create a new key pair
+        --signature-create      Sign the object file
+    -V, --version               Prints version information
+        --signature-verify      Verify the signature of the source file
 
 OPTIONS:
         --bindings <bindings>...                   path to bindings json file
@@ -40,16 +45,21 @@ OPTIONS:
             minimum size of usable linear memory region. must be multiple of 4k. default: 4 MiB
 
         --opt-level <opt_level>
-            optimization level (default: 'default') [possible values: default, fastest, best]
-
+            optimization level (default: 'speed_and_size'). 0 is alias to 'none', 1 to 'speed', 2 to 'speed_and_size'
+            [possible values: 0, 1, 2, none, speed, speed_and_size]
     -o, --output <output>                          output destination, defaults to a.out if unspecified
+        --signature-pk <pk_path>                   Path to the public key to verify the source code signature
         --precious <precious>                      directory to keep intermediate build artifacts in
         --reserved-size <reserved_size>
             exact size of usable linear memory region, overriding --{min,max}-reserved-size. must be multiple of 4k
 
+        --signature-sk <sk_path>
+            Path to the secret key to sign the object file. The file can be prefixed with "raw:" in order to store a
+            raw, unencrypted secret key
 
 ARGS:
     <input>    input file
+
 ```
 
 ## External symbols
