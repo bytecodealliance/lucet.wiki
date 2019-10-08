@@ -10,7 +10,7 @@
   - [[lucet-wasi]]
   - [[lucet-wasi-sdk]]
   - [[lucet-module-data]]
-  - [[lucet-analyze]]
+  - [[lucet-objdump]]
   - [[lucet-idl]]
   - [[lucet-spectest]]
   - [[lucet-builtins]]
