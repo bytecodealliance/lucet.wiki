@@ -43,9 +43,7 @@ Follow the link below in order to setup the toolchain and learn how to compile a
 
 ### Operating System
 
-Lucet is developed and tested on Linux and macOS.
-
-We expect it to work on any POSIX system which supports shared libraries.
+Lucet is developed and tested on x86-64 Linux, with experimental support for macOS.
 
 ### Vendor libraries
 
