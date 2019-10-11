@@ -7,6 +7,7 @@
 - Lucet components:
   - [[lucetc]]
   - [[lucet-runtime]]
+    - [[lucet-runtime example]]
   - [[lucet-wasi]]
   - [[lucet-wasi-sdk]]
   - [[lucet-module-data]]
