@@ -39,7 +39,7 @@ Set relevant environment variables:
 
 ```sh
 export WASI_SYSROOT=/opt/wasi-sysroot
-export CLANG_ROOT="$(echo /usr/local/opt/llvm/lib/clang/8*)"
+export CLANG_ROOT="$(echo /usr/local/opt/llvm/lib/clang/9*)"
 export CLANG=/usr/local/opt/llvm/bin/clang
 ```
 
