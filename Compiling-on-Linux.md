@@ -13,7 +13,7 @@ First, the `curl` and `cmake` package must be installed:
 apt install curl ca-certificates
 ```
 
-You will need to install `wasi-sdk` as well. Note, you may need to run `dpkg`
+You will need to install `wasi-sdk` as well. Note that you may need to run `dpkg`
 with elevated privileges to install the package.
 
 ```sh
@@ -54,13 +54,17 @@ As a result, Lucet can be compiled with an existing LLVM installation, provided
 that it is up to date. Most distributions now include LLVM 8 or LLVM 9, so that an additional
 installation is not required to compile to WebAssembly .
 
-On distributions such as Ubuntu and Debian, the following command installs the prerequisites:
+On distributions such as Ubuntu (> 18.04) and Debian, the following command installs the prerequisites:
 
 ```sh
-apt install curl ca-certificates clang lld
+apt install curl ca-certificates clang lld cmake
 ```
 
-On Arch Linux, installing the `clang` package is enough.
+On Arch Linux:
+
+```
+pacman -S curl clang lld cmake
+```
 
 Next, install the WebAssembly compiler builtins:
 
