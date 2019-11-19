@@ -1,6 +1,7 @@
 # Compiling on Linux
 
 We successfully compiled Lucet on macOS, Arch Linux, Fedora, Gentoo and Ubuntu.
+Only x86_64 CPUs are supported at this time.
 
 ## Installation on Ubuntu, with a sidecar installation of LLVM/clang
 
@@ -68,7 +69,7 @@ curl -sL https://github.com/CraneStation/wasi-sdk/releases/download/wasi-sdk-8/l
 sudo tar x -zf - -C /usr/lib/llvm-*/lib/clang/*
 ```
 
-And install the `lucet` toolchain with:
+Finally, install the `lucet` toolchain with:
 
 ```sh
 make install
