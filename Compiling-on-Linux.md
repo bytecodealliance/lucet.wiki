@@ -1,14 +1,11 @@
 # Compiling on Linux
 
-Support for WebAssembly was introduced in LLVM 8, released in March 2019.
-
-As a result, Lucet can be compiled with an existing LLVM installation, provided
-that it is up to date.
-
-We successfully compiled it on macOS, Arch Linux and Ubuntu 19.04 using standard
+We successfully compiled it on macOS, Arch Linux, Fedora, Gentoo and Ubuntu using standard
 system packages.
 
-## Compilation on Ubuntu 19.04
+## Installation on Ubuntu, with a sidecar installation of LLVM/clang
+
+The following instructions only work on Ubuntu and install a copy of LLVM and `clang` in `/opt/wasi-sdk`.
 
 On recent Ubuntu versions, the `cmake`, `clang` and `lld` packages must be
 installed:
@@ -43,5 +40,40 @@ git submodule update --init
 Finally, compile the toolchain:
 
 ```sh
-cargo build --release
+make install
 ```
+
+In order to use `clang` to compile WebAssembly code, you need to adjust your `PATH`
+to use tools from `/opt/wasi-sdk/bin` instead of the system compiler. Or use set of
+commands prefixed by `wasm-wasi-`, such as `wasm32-wasi-clang` instead of `clang`.
+
+### Installation on any recent Linux system, using the base compiler
+
+Support for WebAssembly was introduced in LLVM 8, released in March 2019.
+
+As a result, Lucet can be compiled with an existing LLVM installation, provided
+that it is up to date. Most distributions now include LLVM 8, or LLVM 9, so additional
+copy to compile to WebAssembly is not required.
+
+On distributions such as Ubuntu and Debian, the following command installs the prerequisites:
+
+```sh
+apt install curl ca-certificates clang lld
+```
+
+On Arch Linux, installing the `clang` package is enough.
+
+Next, install the WebAssembly compiler builtins:
+
+```sh
+curl -sL https://github.com/CraneStation/wasi-sdk/releases/download/wasi-sdk-8/libclang_rt.builtins-wasm32-wasi-8.0.tar.gz | \
+sudo tar x -zf - -C /usr/lib/llvm-*/lib/clang/*
+```
+
+And install the `lucet` toolchain with:
+
+```sh
+make install
+```
+
+The standard system compiler can be used to compile to WebAssembly, simply by adding `--host=wasm32-wasi` to the compilation flags.
