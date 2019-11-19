@@ -5,7 +5,7 @@ Only x86_64 CPUs are supported at this time.
 
 ## Installation on Ubuntu, with a sidecar installation of LLVM/clang
 
-The following instructions only work on Ubuntu. They install a recent version of LLVM and `clang` (in `/opt/wasi-sdk`), so that WebAssembly code can be compiled Ubuntu versions older than 19.04.
+The following instructions only work on Ubuntu. They install a recent version of LLVM and `clang` (in `/opt/wasi-sdk`), so that WebAssembly code can be compiled on Ubuntu versions older than 19.04.
 
 First, the `curl` and `cmake` package must be installed:
 
