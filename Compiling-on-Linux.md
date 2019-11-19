@@ -1,7 +1,6 @@
 # Compiling on Linux
 
-We successfully compiled it on macOS, Arch Linux, Fedora, Gentoo and Ubuntu using standard
-system packages.
+We successfully compiled Lucet on macOS, Arch Linux, Fedora, Gentoo and Ubuntu.
 
 ## Installation on Ubuntu, with a sidecar installation of LLVM/clang
 
@@ -47,7 +46,7 @@ In order to use `clang` to compile WebAssembly code, you need to adjust your `PA
 to use tools from `/opt/wasi-sdk/bin` instead of the system compiler. Or use set of
 commands prefixed by `wasm-wasi-`, such as `wasm32-wasi-clang` instead of `clang`.
 
-### Installation on any recent Linux system, using the base compiler
+## Installation on any recent Linux system, using the base compiler
 
 Support for WebAssembly was introduced in LLVM 8, released in March 2019.
 
