@@ -73,6 +73,21 @@ curl -sL https://github.com/CraneStation/wasi-sdk/releases/download/wasi-sdk-8/l
 sudo tar x -zf - -C /usr/lib/llvm-*/lib/clang/*
 ```
 
+Install the latest stable version of the Rust compiler:
+
+```sh
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
+source $HOME/.cargo/env
+```
+
+Enter the Lucet git repository clone, and fetch/update the submodules:
+
+```sh
+cd lucet
+
+git submodule update --init
+```
+
 Finally, install the Lucet toolchain with:
 
 ```sh
