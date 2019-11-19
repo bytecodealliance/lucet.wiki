@@ -80,6 +80,14 @@ curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
 source $HOME/.cargo/env
 ```
 
+Install the WASI sysroot:
+
+```sh
+mkdir -p /opt
+curl https://github.com/CraneStation/wasi-sdk/releases/download/wasi-sdk-8/wasi-sdk-8.0-linux.tar.gz | \
+tar x -zv -C /opt -f - wasi-sdk-8.0/share/wasi-sysroot && ln -s /opt/wasi-sdk-*/share/wasi-sysroot /opt/wasi-sysroot
+```
+
 Enter the Lucet git repository clone, and fetch/update the submodules:
 
 ```sh
