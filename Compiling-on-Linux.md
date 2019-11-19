@@ -4,13 +4,12 @@ We successfully compiled Lucet on macOS, Arch Linux, Fedora, Gentoo and Ubuntu.
 
 ## Installation on Ubuntu, with a sidecar installation of LLVM/clang
 
-The following instructions only work on Ubuntu and install a copy of LLVM and `clang` in `/opt/wasi-sdk`.
+The following instructions only work on Ubuntu. They install a copy of LLVM and `clang` (in `/opt/wasi-sdk`), so that WebAssembly code can be compiled even on older distributions.
 
-On recent Ubuntu versions, the `cmake`, `clang` and `lld` packages must be
-installed:
+First, the `curl` and `cmake` package must be installed:
 
 ```sh
-apt install curl ca-certificates clang lld
+apt install curl ca-certificates
 ```
 
 You will need to install `wasi-sdk` as well. Note, you may need to run `dpkg`
