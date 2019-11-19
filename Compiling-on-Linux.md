@@ -73,7 +73,7 @@ curl -sL https://github.com/CraneStation/wasi-sdk/releases/download/wasi-sdk-8/l
 sudo tar x -zf - -C /usr/lib/llvm-*/lib/clang/*
 ```
 
-Finally, install the `lucet` toolchain with:
+Finally, install the Lucet toolchain with:
 
 ```sh
 make install
