@@ -15,8 +15,14 @@ installed:
 
 ```sh
 apt install curl ca-certificates clang lld
+```
 
-update-alternatives --install /usr/bin/wasm-ld wasm-ld /usr/bin/wasm-ld-8 100
+You will need to install `wasi-sdk` as well. Note, you may need to run `dpkg`
+with elevated privileges to install the package.
+
+```sh
+RUN curl -sS -L -O https://github.com/CraneStation/wasi-sdk/releases/download/wasi-sdk-7/wasi-sdk_7.0_amd64.deb \
+    && dpkg -i wasi-sdk_7.0_amd64.deb && rm -f wasi-sdk_7.0_amd64.deb
 ```
 
 In order to compile applications to WebAssembly, builtins need to be installed
@@ -34,33 +40,12 @@ curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
 source $HOME/.cargo/env
 ```
 
-Fetch, compile and install the WASI libc:
-
-```sh
-git clone --recursive https://github.com/CraneStation/wasi-libc
-
-cd wasi-libc
-
-sudo make WASM_CC=clang-8 WASM_NM=llvm-nm-8 WASM_AR=llvm-ar-8 \
-  INSTALL_DIR=/opt/wasi-libc install
-
-cd - && sudo rm -fr wasi-libc
-```
-
 Enter the Lucet git repository clone, and fetch/update the submodules:
 
 ```sh
 cd lucet
 
 git submodule update --init
-```
-
-Set relevant environment variables:
-
-```sh
-export WASI_SYSROOT=/opt/wasi-libc
-export CLANG_ROOT=/usr/lib/llvm-8/lib/clang/8.0.0
-export CLANG=/usr/bin/clang-8
 ```
 
 Finally, compile the toolchain:
