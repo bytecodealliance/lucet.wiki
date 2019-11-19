@@ -97,6 +97,12 @@ cd lucet
 git submodule update --init
 ```
 
+Set the `LLVM` path:
+
+```sh
+export LLVM_BIN=/usr/lib/llvm-*/bin
+```
+
 Finally, install the Lucet toolchain with:
 
 ```sh
