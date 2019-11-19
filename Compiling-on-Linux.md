@@ -50,8 +50,8 @@ commands prefixed by `wasm-wasi-`, such as `wasm32-wasi-clang` instead of `clang
 Support for WebAssembly was introduced in LLVM 8, released in March 2019.
 
 As a result, Lucet can be compiled with an existing LLVM installation, provided
-that it is up to date. Most distributions now include LLVM 8, or LLVM 9, so additional
-copy to compile to WebAssembly is not required.
+that it is up to date. Most distributions now include LLVM 8 or LLVM 9, so that an additional
+installation is not required to compile to WebAssembly .
 
 On distributions such as Ubuntu and Debian, the following command installs the prerequisites:
 
